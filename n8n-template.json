@@ -1,16 +1,19 @@
-﻿{
+{
   "name": "Audit B2B Lead Domains (Email, SPF/DKIM/DMARC, RDAP, Tech Stack) -> Slack Alert",
   "nodes": [
     {
       "parameters": {
-        "content": "## Setup Guide (1 Minute)\n1. Create a **Header Auth** credential in n8n named `Apify Bearer Auth`:\n   - Name: `Authorization`\n   - Value: `Bearer YOUR_APIFY_TOKEN`\n2. Update `agentgrid` in the **Call B2B Domain Intel MCP** node URL.\n3. Connect your Slack credential (or swap the last node for Google Sheets / HubSpot).",
+        "content": "## Setup Guide (1 Minute)\n1. Create a **Header Auth** credential in n8n named `Apify Bearer Auth`:\n   - Name: `Authorization`\n   - Value: `Bearer YOUR_APIFY_TOKEN`\n2. Keep the preconfigured hosted MCP endpoint URL and run a quick test with the built-in default input.\n3. Connect your Slack credential (or swap the last node for Google Sheets / HubSpot).",
         "height": 220,
         "width": 360
       },
       "name": "Sticky Note - Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [160, 40]
+      "position": [
+        160,
+        40
+      ]
     },
     {
       "parameters": {
@@ -21,27 +24,45 @@
       "name": "Sticky Note - Logic",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [560, 40]
+      "position": [
+        560,
+        40
+      ]
     },
     {
-      "parameters": { "httpMethod": "POST", "path": "b2b-lead-intake", "responseMode": "onReceived" },
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "b2b-lead-intake",
+        "responseMode": "onReceived"
+      },
       "name": "Lead Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [180, 320]
+      "position": [
+        180,
+        320
+      ]
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "target-1", "name": "domainOrEmail", "value": "={{ $json.body.domainOrEmail || 'apify.com' }}", "type": "string" }
+            {
+              "id": "target-1",
+              "name": "domainOrEmail",
+              "value": "={{ $json.body.domainOrEmail || 'apify.com' }}",
+              "type": "string"
+            }
           ]
         }
       },
       "name": "Prepare Lead Input",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [380, 320]
+      "position": [
+        380,
+        320
+      ]
     },
     {
       "parameters": {
@@ -52,8 +73,14 @@
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            { "name": "Content-Type", "value": "application/json" },
-            { "name": "Accept", "value": "application/json, text/event-stream" }
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
           ]
         },
         "sendBody": true,
@@ -63,7 +90,10 @@
       "name": "Call B2B Domain Intel MCP",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [600, 320]
+      "position": [
+        600,
+        320
+      ]
     },
     {
       "parameters": {
@@ -72,18 +102,30 @@
       "name": "Parse Enriched Lead",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [820, 320]
+      "position": [
+        820,
+        320
+      ]
     },
     {
       "parameters": {
         "conditions": {
-          "string": [{ "value1": "={{ $json.outreachReadiness }}", "operation": "equals", "value2": "high" }]
+          "string": [
+            {
+              "value1": "={{ $json.outreachReadiness }}",
+              "operation": "equals",
+              "value2": "high"
+            }
+          ]
         }
       },
       "name": "High Readiness Lead?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [1040, 320]
+      "position": [
+        1040,
+        320
+      ]
     },
     {
       "parameters": {
@@ -93,15 +135,71 @@
       "name": "Notify Sales (Slack)",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
-      "position": [1280, 240]
+      "position": [
+        1280,
+        240
+      ]
     }
   ],
   "connections": {
-    "Lead Webhook": { "main": [[{ "node": "Prepare Lead Input", "type": "main", "index": 0 }]] },
-    "Prepare Lead Input": { "main": [[{ "node": "Call B2B Domain Intel MCP", "type": "main", "index": 0 }]] },
-    "Call B2B Domain Intel MCP": { "main": [[{ "node": "Parse Enriched Lead", "type": "main", "index": 0 }]] },
-    "Parse Enriched Lead": { "main": [[{ "node": "High Readiness Lead?", "type": "main", "index": 0 }]] },
-    "High Readiness Lead?": { "main": [[{ "node": "Notify Sales (Slack)", "type": "main", "index": 0 }], []] }
+    "Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare Lead Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Lead Input": {
+      "main": [
+        [
+          {
+            "node": "Call B2B Domain Intel MCP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call B2B Domain Intel MCP": {
+      "main": [
+        [
+          {
+            "node": "Parse Enriched Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Enriched Lead": {
+      "main": [
+        [
+          {
+            "node": "High Readiness Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High Readiness Lead?": {
+      "main": [
+        [
+          {
+            "node": "Notify Sales (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  }
 }
