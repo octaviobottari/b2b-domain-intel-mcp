@@ -1,0 +1,10 @@
+﻿{
+  "mcpServers": {
+    "b2b-domain-intel": {
+      "url": "https://agentgrid--b2b-domain-intel-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    }
+  }
+}

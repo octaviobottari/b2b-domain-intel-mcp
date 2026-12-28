@@ -1,0 +1,20 @@
+﻿name: b2b-domain-intel-mcp
+description: Hosted read-only MCP server for email verification, SPF/DKIM/DMARC/BIMI/TLS security audits, RDAP domain age, and B2B lead enrichment.
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    required:
+      - apifyUsername
+      - apifyToken
+    properties:
+      apifyUsername:
+        type: string
+        description: Apify Store username hosting the Actor.
+        default: "agentgrid"
+      apifyToken:
+        type: string
+        description: Your personal Apify API token for authentication.
+  url: "https://{apifyUsername}--b2b-domain-intel-mcp.apify.actor/mcp"
+  headers:
+    Authorization: "Bearer {apifyToken}"
