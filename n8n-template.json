@@ -3,9 +3,9 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Setup Guide (1 Minute)\n1. Create a **Header Auth** credential in n8n named `Apify Bearer Auth`:\n   - Name: `Authorization`\n   - Value: `Bearer YOUR_APIFY_TOKEN`\n2. Keep the preconfigured hosted MCP endpoint URL and run a quick test with the built-in default input.\n3. Connect your Slack credential (or swap the last node for Google Sheets / HubSpot).",
-        "height": 220,
-        "width": 360
+        "content": "## Setup Guide (2 Minutes)\n1. **Create Apify credential:** Open Credentials in n8n and add a **Header Auth** credential named `Apify Bearer Auth` with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN` from your Apify Console settings.\n2. **Keep the hosted endpoint:** Leave the preconfigured URL in **Call B2B Domain Intel MCP** unchanged. The workflow calls the zero-browser hosted MCP server over Streamable HTTP.\n3. **Test with sample data:** Click Execute Workflow or POST `{ \"domainOrEmail\": \"apify.com\" }` to the Webhook node to verify the parsed JSON output before connecting production traffic.\n4. **Connect Slack or CRM:** Authenticate your Slack credential and pick a destination channel (such as `#sales-leads`), or replace the Slack node with Google Sheets, HubSpot, or Pipedrive.",
+        "height": 300,
+        "width": 380
       },
       "name": "Sticky Note - Setup",
       "type": "n8n-nodes-base.stickyNote",
@@ -17,9 +17,9 @@
     },
     {
       "parameters": {
-        "content": "## How This Workflow Works\nReceives a lead email or domain via webhook, enriches it using the zero-browser **B2B Domain & Lead Intelligence MCP**, filters for `outreachReadiness === 'high'`, and sends a concise summary to Slack.\n\n**Cost:** ~$0.007 per lead ($7 / 1,000). Invalid domains cost $0.",
-        "height": 180,
-        "width": 380
+        "content": "## How This Workflow Works\nReceives a new lead email or company domain from any form, CRM webhook, or automation, enriches it through the read-only **B2B Domain & Lead Intelligence MCP** (`enrich_b2b_lead`), and parses the structured JSON response.\n\n### Checks Performed & Routing\n- Verifies email syntax, disposable/role flags, typos, and live MX records.\n- Audits DNS, SPF, DKIM, DMARC, BIMI, MTA-STS, TLS posture, and domain age via authoritative RDAP.\n- Fingerprints public website metadata and SaaS stack without a headless browser.\n- Filters records in the **High Readiness Lead?** IF node (`outreachReadiness === \"high\"`) so your sales team only gets notified on qualified leads.\n\n### Customization & Cost\nAdjust the IF condition to route `medium` leads to a nurture sheet. Invalid domains and upstream errors cost $0; valid full enrichments cost approximately $0.007 per lead.",
+        "height": 340,
+        "width": 420
       },
       "name": "Sticky Note - Logic",
       "type": "n8n-nodes-base.stickyNote",
