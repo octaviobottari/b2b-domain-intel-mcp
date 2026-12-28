@@ -1,10 +1,11 @@
 ﻿# B2B Domain & Lead Intelligence MCP Server
 
-[![AgentGrid B2B Domain Intel MCP connector](https://glama.ai/mcp/connectors/actor.apify.agentgrid--b2b-domain-intel-mcp/b2b-lead-enrichment-email-verifier-and-domain-intel-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/actor.apify.agentgrid--b2b-domain-intel-mcp/b2b-lead-enrichment-email-verifier-and-domain-intel-mcp)
+[![AgentGrid B2B Domain Intel MCP connector](https://glama.ai/mcp/connectors/io.github.octaviobottari/b2b-domain-intel-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.octaviobottari/b2b-domain-intel-mcp)
 
 Hosted, zero-browser, read-only **Model Context Protocol (MCP)** server for business email verification (MX + typo detection), DNS/SPF/DKIM/DMARC/BIMI/TLS audits, official RDAP domain age, website tech-stack detection, and unified B2B lead enrichment.
 
 - **Apify Store Listing:** [https://apify.com/agentgrid/b2b-domain-intel-mcp](https://apify.com/agentgrid/b2b-domain-intel-mcp)
+- **MCPize Marketplace:** [https://mcpize.com/mcp/b2b-domain-intel-mcp](https://mcpize.com/mcp/b2b-domain-intel-mcp)
 - **Hosted Endpoint:** `https://agentgrid--b2b-domain-intel-mcp.apify.actor/mcp`
 - **Free n8n Workflow Included:** [`n8n-template.json`](./n8n-template.json)
 
